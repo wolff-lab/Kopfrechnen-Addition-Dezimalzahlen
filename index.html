@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#07152f">
+
+  <meta name="apple-mobile-web-app-capable"
+
+        content="yes">
+
+  <meta name="apple-mobile-web-app-title"
+
+        content="Weltrettung">
+
+  <title>Mission Weltrettung</title>
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+    body {
+
+      margin: 0;
+
+      min-height: 100vh;
+
+      font-family: Arial, sans-serif;
+
+      background: linear-gradient(
+
+        145deg, #07152f, #17487b
+
+      );
+
+      color: white;
+
+      text-align: center;
+
+      padding: 20px;
+
+    }
+
+    .container {
+
+      max-width: 550px;
+
+      margin: auto;
+
+    }
+
+    h1 {
+
+      font-size: 32px;
+
+      margin-bottom: 8px;
+
+    }
+
+    .subtitle {
+
+      color: #ffdf29;
+
+      font-weight: bold;
+
+    }
+
+    .scene {
+
+      position: relative;
+
+      height: 150px;
+
+      overflow: hidden;
+
+      margin: 15px 0;
+
+    }
+
+    .earth {
+
+      font-size: 110px;
+
+      position: absolute;
+
+      bottom: 0;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+    }
+
+    .meteor {
+
+      font-size: 50px;
+
+      position: absolute;
+
+      top: 0;
+
+      right: 12%;
+
+      transition: transform 0.3s;
+
+    }
+
+    .info {
+
+      background: #05132c;
+
+      border-radius: 14px;
+
+      padding: 15px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+    .clock {
+
+      font-size: 38px;
+
+      font-weight: bold;
+
+    }
+
+    .progress {
+
+      display: grid;
+
+      grid-template-columns: repeat(10, 1fr);
+
+      gap: 5px;
+
+      margin: 15px 0;
+
+    }
+
+    .step {
+
+      height: 18px;
+
+      background: #48658a;
+
+      border-radius: 4px;
+
+    }
+
+    .step.done {
+
+      background: #36e79d;
+
+    }
+
+    .panel {
+
+      background: #e8f7ff;
+
+      color: #092449;
+
+      border: 3px solid #3bd4ff;
+
+      border-radius: 18px;
+
+      padding: 25px 18px;
+
+      margin-top: 20px;
+
+    }
+
+    .question {
+
+      font-size: 38px;
+
+      font-weight: bold;
+
+      margin: 25px 0;
+
+    }
+
+    input {
+
+      width: 100%;
+
+      padding: 14px;
+
+      font-size: 26px;
+
+      text-align: center;
+
+      border: 2px solid #438ac3;
+
+      border-radius: 10px;
+
+      background: white;
+
+      color: #142341;
+
+    }
+
+    button {
+
+      background: #ffdf29;
+
+      color: #142341;
+
+      border: none;
+
+      border-bottom: 4px solid #c38a00;
+
+      border-radius: 12px;
+
+      padding: 15px;
+
+      font-size: 18px;
+
+      font-weight: bold;
+
+      width: 100%;
+
+      cursor: pointer;
+
+      margin-top: 15px;
+
+    }
+
+    button:hover {
+
+      background: #ffe96b;
+
+    }
+
+    .hidden {
+
+      display: none;
+
+    }
+
+    .feedback {
+
+      font-weight: bold;
+
+      min-height: 25px;
+
+      margin-top: 12px;
+
+    }
+
+    .status {
+
+      color: #ffdf29;
+
+      font-weight: bold;
+
+      margin-top: 20px;
+
+    }
+
+    .victory {
+
+      font-size: 48px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <p class="subtitle">
+
+    ⚡ SUPERHELDEN-MISSION ⚡
+
+  </p>
+
+  <h1>🌍 RETTE DIE WELT!</h1>
+
+  <p>
+
+    Löse 10 Aufgaben, bevor der Meteorit einschlägt!
+
+  </p>
+
+  <div class="scene">
+
+    <div class="earth">🌍</div>
+
+    <div class="meteor" id="meteor">☄️</div>
+
+  </div>
+
+  <div class="info">
+
+    <div>
+
+      <small>⏱️ RESTZEIT</small>
+
+      <div class="clock" id="clock">02:00</div>
+
+    </div>
+
+    <div>
+
+      <small>FORTSCHRITT</small>
+
+      <h2 id="counter">0 / 10</h2>
+
+    </div>
+
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="panel" id="intro">
+
+    <div style="font-size:45px">🚨🦸‍♀️</div>
+
+    <h2>Alarmstufe Rot!</h2>
+
+    <p>
+
+      Ein riesiger Meteorit rast auf die Erde zu!
+
+      Nur du kannst die Katastrophe verhindern.
+
+    </p>
+
+    <p>
+
+      Löse 10 Additionsaufgaben mit einer
+
+      Nachkommastelle in maximal 2 Minuten.
+
+    </p>
+
+    <button onclick="startGame()">
+
+      🚀 MISSION STARTEN
+
+    </button>
+
+  </div>
+
+  <div class="panel hidden" id="game">
+
+    <p><strong>RECHNE IM KOPF!</strong></p>
+
+    <div class="question" id="question"></div>
+
+    <input
+
+      id="answer"
+
+      type="text"
+
+      inputmode="decimal"
+
+      autocomplete="off"
+
+      placeholder="Dein Ergebnis"
+
+      aria-label="Dein Ergebnis"
+
+    >
+
+    <button onclick="checkAnswer()">
+
+      ✓ ANTWORT PRÜFEN
+
+    </button>
+
+    <div class="feedback" id="feedback"
+
+         aria-live="polite"></div>
+
+  </div>
+
+  <div class="panel hidden" id="result">
+
+    <div class="victory" id="resultEmoji"></div>
+
+    <h2 id="resultTitle"></h2>
+
+    <p id="resultText"></p>
+
+    <p id="statistics"></p>
+
+    <button onclick="startGame()">
+
+      🔄 NEUE MISSION STARTEN
+
+    </button>
+
+  </div>
+
+  <div class="status" id="status">
+
+    Bereit für deine Mission?
+
+  </div>
+
+</div>
+
+<script>
+
+  const GAME_TIME = 120;
+
+  const TARGET = 10;
+
+  let score = 0;
+
+  let errors = 0;
+
+  let remaining = GAME_TIME;
+
+  let numberA = 0;
+
+  let numberB = 0;
+
+  let active = false;
+
+  let timer = null;
+
+  let deadline = 0;
+
+  let lastQuestion = "";
+
+  function element(id) {
+
+    return document.getElementById(id);
+
+  }
+
+  function formatNumber(number) {
+
+    return (number / 10)
+
+      .toFixed(1)
+
+      .replace(".", ",");
+
+  }
+
+  function updateDisplay() {
+
+    const minutes = Math.floor(remaining / 60);
+
+    const seconds = remaining % 60;
+
+    element("clock").textContent =
+
+      String(minutes).padStart(2, "0") + ":" +
+
+      String(seconds).padStart(2, "0");
+
+    element("clock").style.color =
+
+      remaining <= 20 ? "#ff7373" : "white";
+
+    element("counter").textContent =
+
+      score + " / " + TARGET;
+
+    const progress = element("progress");
+
+    progress.innerHTML = "";
+
+    for (let i = 0; i < TARGET; i++) {
+
+      const step = document.createElement("div");
+
+      step.className = "step";
+
+      if (i < score) {
+
+        step.classList.add("done");
+
+      }
+
+      progress.appendChild(step);
+
+    }
+
+    const elapsed = GAME_TIME - remaining;
+
+    element("meteor").style.transform =
+
+      "translate(" +
+
+      (-elapsed * 0.55) + "px, " +
+
+      (elapsed * 0.35) + "px)";
+
+  }
+
+  function createQuestion() {
+
+    let questionKey;
+
+    do {
+
+      numberA = Math.floor(Math.random() * 119) + 1;
+
+      numberB = Math.floor(Math.random() * 119) + 1;
+
+      questionKey = [numberA, numberB]
+
+        .sort((a, b) => a - b)
+
+        .join(":");
+
+    } while (questionKey === lastQuestion);
+
+    lastQuestion = questionKey;
+
+    element("question").textContent =
+
+      formatNumber(numberA) + " + " +
+
+      formatNumber(numberB) + " = ?";
+
+    element("answer").value = "";
+
+    element("feedback").textContent = "";
+
+    element("answer").focus();
+
+  }
+
+  function startGame() {
+
+    clearInterval(timer);
+
+    score = 0;
+
+    errors = 0;
+
+    remaining = GAME_TIME;
+
+    lastQuestion = "";
+
+    active = true;
+
+    element("intro").classList.add("hidden");
+
+    element("result").classList.add("hidden");
+
+    element("game").classList.remove("hidden");
+
+    element("status").textContent =
+
+      "🚨 Der Meteorit nähert sich!";
+
+    deadline = performance.now() + GAME_TIME * 1000;
+
+    updateDisplay();
+
+    createQuestion();
+
+    timer = setInterval(updateTimer, 100);
+
+  }
+
+  function updateTimer() {
+
+    if (!active) return;
+
+    remaining = Math.max(
+
+      0,
+
+      Math.ceil((deadline - performance.now()) / 1000)
+
+    );
+
+    updateDisplay();
+
+    if (remaining === 0) {
+
+      endGame(false);
+
+    }
+
+  }
+
+  function checkAnswer() {
+
+    if (!active) return;
+
+    updateTimer();
+
+    if (!active) return;
+
+    const input = element("answer").value
+
+      .trim()
+
+      .replace(",", ".");
+
+    if (!/^\d+(\.\d+)?$/.test(input)) {
+
+      element("feedback").textContent =
+
+        "Bitte gib eine Zahl ein!";
+
+      return;
+
+    }
+
+    const answer = Number(input);
+
+    const correctAnswer =
+
+      (numberA + numberB) / 10;
+
+    if (Math.abs(answer - correctAnswer) < 0.000001) {
+
+      score++;
+
+      updateDisplay();
+
+      if (score === TARGET) {
+
+        endGame(true);
+
+        return;
+
+      }
+
+      element("status").textContent =
+
+        "⚡ Schutzschild aktiviert: " +
+
+        (score * 10) + " %";
+
+      createQuestion();
+
+    } else {
+
+      errors++;
+
+      element("feedback").textContent =
+
+        "❌ Noch nicht richtig! Versuche es erneut!";
+
+      element("answer").select();
+
+    }
+
+  }
+
+  function endGame(won) {
+
+    if (!active) return;
+
+    active = false;
+
+    clearInterval(timer);
+
+    element("game").classList.add("hidden");
+
+    element("result").classList.remove("hidden");
+
+    if (won) {
+
+      const timeUsed = Math.min(
+
+        GAME_TIME,
+
+        Math.ceil(
+
+          (GAME_TIME * 1000 -
+
+           (deadline - performance.now())) / 1000
+
+        )
+
+      );
+
+      element("resultEmoji").textContent =
+
+        "🏆🌍🎉";
+
+      element("resultTitle").textContent =
+
+        "DU BIST DER SUPERHELD!";
+
+      element("resultText").textContent =
+
+        "Du hast die Welt gerettet! " +
+
+        "Der Meteorit wurde abgewehrt!";
+
+      element("statistics").textContent =
+
+        "Benötigte Zeit: " + timeUsed +
+
+        " Sekunden | Fehlversuche: " + errors;
+
+      element("status").textContent =
+
+        "🌟 MISSION ERFOLGREICH! 🌟";
+
+    } else {
+
+      element("resultEmoji").textContent =
+
+        "☄️💥";
+
+      element("resultTitle").textContent =
+
+        "DIE ZEIT IST ABGELAUFEN!";
+
+      element("resultText").textContent =
+
+        "Die Katastrophe konnte diesmal " +
+
+        "nicht verhindert werden. " +
+
+        "Versuche es erneut!";
+
+      element("statistics").textContent =
+
+        "Richtig gelöst: " + score +
+
+        " von " + TARGET + " Aufgaben";
+
+      element("status").textContent =
+
+        "🚨 MISSION GESCHEITERT";
+
+    }
+
+  }
+
+  element("answer").addEventListener(
+
+    "keydown",
+
+    function(event) {
+
+      if (event.key === "Enter") {
+
+        event.preventDefault();
+
+        checkAnswer();
+
+      }
+
+    }
+
+  );
+
+  document.addEventListener(
+
+    "visibilitychange",
+
+    function() {
+
+      if (!document.hidden) {
+
+        updateTimer();
+
+      }
+
+    }
+
+  );
+
+  updateDisplay();
+
+</script>
+
+</body>
+
+</html>
