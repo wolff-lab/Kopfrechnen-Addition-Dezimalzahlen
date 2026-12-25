@@ -23,262 +23,32 @@
   <title>Mission Weltrettung</title>
 
   <style>
-
-    * {
-
-      box-sizing: border-box;
-
-    }
-
-    body {
-
-      margin: 0;
-
-      min-height: 100vh;
-
-      font-family: Arial, sans-serif;
-
-      background: linear-gradient(
-
-        145deg, #07152f, #17487b
-
-      );
-
-      color: white;
-
-      text-align: center;
-
-      padding: 20px;
-
-    }
-
-    .container {
-
-      max-width: 550px;
-
-      margin: auto;
-
-    }
-
-    h1 {
-
-      font-size: 32px;
-
-      margin-bottom: 8px;
-
-    }
-
-    .subtitle {
-
-      color: #ffdf29;
-
-      font-weight: bold;
-
-    }
-
-    .scene {
-
-      position: relative;
-
-      height: 150px;
-
-      overflow: hidden;
-
-      margin: 15px 0;
-
-    }
-
-    .earth {
-
-      font-size: 110px;
-
-      position: absolute;
-
-      bottom: 0;
-
-      left: 50%;
-
-      transform: translateX(-50%);
-
-    }
-
-    .meteor {
-
-      font-size: 50px;
-
-      position: absolute;
-
-      top: 0;
-
-      right: 12%;
-
-      transition: transform 0.3s;
-
-    }
-
-    .info {
-
-      background: #05132c;
-
-      border-radius: 14px;
-
-      padding: 15px;
-
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: center;
-
-    }
-
-    .clock {
-
-      font-size: 38px;
-
-      font-weight: bold;
-
-    }
-
-    .progress {
-
-      display: grid;
-
-      grid-template-columns: repeat(10, 1fr);
-
-      gap: 5px;
-
-      margin: 15px 0;
-
-    }
-
-    .step {
-
-      height: 18px;
-
-      background: #48658a;
-
-      border-radius: 4px;
-
-    }
-
-    .step.done {
-
-      background: #36e79d;
-
-    }
-
-    .panel {
-
-      background: #e8f7ff;
-
-      color: #092449;
-
-      border: 3px solid #3bd4ff;
-
-      border-radius: 18px;
-
-      padding: 25px 18px;
-
-      margin-top: 20px;
-
-    }
-
-    .question {
-
-      font-size: 38px;
-
-      font-weight: bold;
-
-      margin: 25px 0;
-
-    }
-
-    input {
-
-      width: 100%;
-
-      padding: 14px;
-
-      font-size: 26px;
-
-      text-align: center;
-
-      border: 2px solid #438ac3;
-
-      border-radius: 10px;
-
-      background: white;
-
-      color: #142341;
-
-    }
-
-    button {
-
-      background: #ffdf29;
-
-      color: #142341;
-
-      border: none;
-
-      border-bottom: 4px solid #c38a00;
-
-      border-radius: 12px;
-
-      padding: 15px;
-
-      font-size: 18px;
-
-      font-weight: bold;
-
-      width: 100%;
-
-      cursor: pointer;
-
-      margin-top: 15px;
-
-    }
-
-    button:hover {
-
-      background: #ffe96b;
-
-    }
-
-    .hidden {
-
-      display: none;
-
-    }
-
-    .feedback {
-
-      font-weight: bold;
-
-      min-height: 25px;
-
-      margin-top: 12px;
-
-    }
-
-    .status {
-
-      color: #ffdf29;
-
-      font-weight: bold;
-
-      margin-top: 20px;
-
-    }
-
-    .victory {
-
-      font-size: 48px;
-
-    }
-
-  </style>
+*{box-sizing:border-box} :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 20%,#193c70 0,transparent 55%),#060d20;color:#f4f8ff;text-align:center;padding:clamp(12px,3vw,32px)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 1px,transparent 1.5px),radial-gradient(circle,#83bfff 1px,transparent 1.5px);background-size:83px 97px,137px 113px;background-position:12px 24px,45px 67px;opacity:.38;animation:stars 35s linear infinite;z-index:-1}
+@keyframes stars{to{background-position:95px 121px,182px 180px}}
+.container{max-width:1000px;margin:auto;display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.subtitle,h1,.container>p,.status{grid-column:1/-1;margin:0} .subtitle{color:#7edcff;font-size:12px;letter-spacing:.22em;font-weight:800}h1{font-size:clamp(28px,5vw,52px);letter-spacing:-.04em}.container>p:not(.subtitle){color:#aabedc}
+.scene{grid-column:1;grid-row:4/7;position:relative;height:330px;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 50% 70%,#1d529b55,transparent 70%);border:1px solid #6b9bda33;isolation:isolate}
+.earth{position:absolute;width:190px;height:190px;left:50%;top:54%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 25%,#8fe7ff,#2379cc 45%,#092c63 80%);box-shadow:0 0 35px #3cbfff99,inset -20px -12px 30px #020d35aa;overflow:hidden;font-size:0}
+.earth:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='190' viewBox='0 0 300 190'%3E%3Cg fill='%2359bc87'%3E%3Cpath d='M8 32L35 13 70 20 85 43 67 62 54 68 48 90 30 77 19 52Z M52 94L80 102 91 125 73 155 61 176 50 144 43 118Z M126 31L156 18 179 28 207 18 245 35 270 57 249 79 223 73 209 95 190 81 173 59 153 65 139 53Z M139 75L173 76 189 100 170 140 151 152 139 119 127 96Z M231 132L259 119 280 140 267 159 238 155Z'/%3E%3C/g%3E%3C/svg%3E");background-size:300px 190px;animation:rotateEarth 22s linear infinite;opacity:.95}
+.earth:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,#ffffff33,transparent 40%,#000b);box-shadow:inset 0 0 12px #9eeaff}
+@keyframes rotateEarth{to{background-position:300px 0}}
+.shield{position:absolute;left:50%;top:54%;width:215px;height:215px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #5affcb;box-shadow:0 0 25px #5affcb,inset 0 0 20px #5affcb;opacity:0;transition:opacity .4s}
+.meteor{position:absolute;left:var(--mx,85%);top:var(--my,5%);width:38px;height:38px;border-radius:50%;font-size:0;background:radial-gradient(circle at 35% 65%,#ffdb85,#a34a24 55%,#522c36);box-shadow:0 0 20px #ff8a37;transition:left .2s linear,top .2s linear;z-index:2}
+.meteor:before{content:"";position:absolute;width:100px;height:30px;left:18px;top:-18px;transform:rotate(-38deg);transform-origin:left center;background:linear-gradient(90deg,#fff1b1,#ff8a36,#ff492b00);border-radius:50%;animation:flame .35s ease-in-out infinite alternate;z-index:-1}
+@keyframes flame{to{opacity:.6;scale:1.15 .8}}
+.info{grid-column:2;display:flex;justify-content:space-between;align-items:center;text-align:left;background:#10223e;border:1px solid #365578;border-radius:20px;padding:16px 22px}.info small{color:#9cb7d8;font-weight:700;letter-spacing:.08em}.clock,.info h2{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 0}
+.progress{grid-column:2;display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.step{height:9px;border-radius:9px;background:#304866;transition:background .3s,box-shadow .3s}.step.done{background:#45e6ad;box-shadow:0 0 9px #45e6ad88}
+.panel{grid-column:2;background:#f3f8ff;color:#10203a;border-radius:24px;padding:22px;box-shadow:0 18px 50px #0005;border:2px solid transparent}.panel h2{margin:8px 0;font-size:26px}.panel p{line-height:1.5;margin:8px 0}.question{font-size:clamp(29px,4vw,48px);font-weight:850;margin:16px 0;letter-spacing:-.04em}
+input{width:100%;padding:12px;font-size:28px;text-align:center;border:2px solid #a8c3e4;border-radius:12px;background:#fff;color:#10203a;outline:none}input:focus{border-color:#1689e7;box-shadow:0 0 0 4px #1689e722}
+button{width:100%;border:0;border-radius:13px;background:linear-gradient(135deg,#087d5b,#009b70);color:white;padding:15px;font-size:17px;font-weight:800;margin-top:12px;cursor:pointer;box-shadow:0 5px 15px #00865b33;transition:transform .15s}button:hover{transform:translateY(-2px)}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #1689e7;outline-offset:3px}
+.hidden{display:none}.feedback{min-height:22px;font-weight:700;color:#b32942;margin-top:8px}.status{color:#8ee9dc;font-weight:700;font-size:14px;padding:10px}.victory{font-size:48px}
+.good{animation:good .55s ease}.bad{animation:bad .35s ease}.urgent{animation:urgent 1s ease-in-out infinite}.won .meteor{animation:deflect 1.2s ease-out forwards}.won .shield{animation:shieldWin 1s ease-in-out 2}.won #result{animation:appear .6s ease-out}
+@keyframes good{50%{border-color:#00b883;box-shadow:0 0 28px #00e9a5}}@keyframes bad{25%,75%{transform:translateX(-5px);border-color:#f04d66}50%{transform:translateX(5px)}}@keyframes urgent{50%{opacity:.6}}@keyframes deflect{to{transform:translate(200px,-180px) scale(.2);opacity:0}}@keyframes shieldWin{50%{box-shadow:0 0 65px #5affcb,inset 0 0 35px #5affcb}}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+@media(max-width:700px){.container{display:flex;flex-direction:column;gap:12px}.container>*{width:100%}.scene{height:185px}.earth{width:130px;height:130px}.earth:before{background-size:205px 130px;animation:none}.shield{width:150px;height:150px}.panel{padding:16px}.info{padding:10px 16px}.clock,.info h2{font-size:28px}.question{margin:12px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.won .meteor{opacity:0}}
+</style>
 
 </head>
 
@@ -304,7 +74,7 @@
 
     <div class="earth">🌍</div>
 
-    <div class="meteor" id="meteor">☄️</div>
+    <div class="shield" id="shield" aria-hidden="true"></div><div class="meteor" id="meteor">☄️</div>
 
   </div>
 
@@ -502,13 +272,10 @@
 
     const elapsed = GAME_TIME - remaining;
 
-    element("meteor").style.transform =
-
-      "translate(" +
-
-      (-elapsed * 0.55) + "px, " +
-
-      (elapsed * 0.35) + "px)";
+    element("meteor").style.setProperty("--mx",(85-elapsed/120*27)+"%");
+element("meteor").style.setProperty("--my",(5+elapsed/120*30)+"%");
+element("shield").style.opacity=score/10;
+element("clock").classList.toggle("urgent",active && remaining<=20);
 
   }
 
@@ -549,7 +316,7 @@
   function startGame() {
 
     clearInterval(timer);
-
+    document.body.classList.remove("won");
     score = 0;
 
     errors = 0;
@@ -602,6 +369,7 @@
 
   }
 
+  function flash(name) { const p=element("game"); p.classList.remove("good","bad"); void p.offsetWidth; p.classList.add(name); }
   function checkAnswer() {
 
     if (!active) return;
@@ -635,7 +403,7 @@
     if (Math.abs(answer - correctAnswer) < 0.000001) {
 
       score++;
-
+      flash("good");
       updateDisplay();
 
       if (score === TARGET) {
@@ -657,7 +425,7 @@
     } else {
 
       errors++;
-
+      flash("bad");
       element("feedback").textContent =
 
         "❌ Noch nicht richtig! Versuche es erneut!";
@@ -681,7 +449,7 @@
     element("result").classList.remove("hidden");
 
     if (won) {
-
+      document.body.classList.add("won");
       const timeUsed = Math.min(
 
         GAME_TIME,
