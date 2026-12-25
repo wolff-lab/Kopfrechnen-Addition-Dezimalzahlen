@@ -64,6 +64,9 @@ button{width:100%;border:0;border-radius:13px;background:linear-gradient(135deg,
 @media(max-width:700px){.scene{min-height:220px;height:220px}.earth{width:145px}.shield{width:165px}.meteor{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.earth:before,.meteor:after{animation:none!important}}
 
+
+/* Hero finale */
+.earth{background:radial-gradient(circle at 30% 24%,#56caff,#176bc0 60%,#15366d);box-shadow:0 0 8px #a4eaff,0 0 35px #389fff88}.earth:before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22300%22%20viewBox%3D%220%200%20600%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22land%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a5e69a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23278e91%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url(%23land)%22%20stroke%3D%22%238edac0%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2065Q30%2037%2065%2043L90%2024%20130%2035%20150%2060%20132%2078%20105%2080%2096%20104%2077%20109%2088%20135%2070%20128%2053%2099%2025%2094Z%20M91%20139Q110%20128%20133%20145L151%20169%20137%20204%20117%20231%20108%20267%2091%20239%2086%20200%2075%20174Z%20M245%2063L270%2043%20302%2049%20322%2035%20356%2045%20387%2029%20438%2042%20470%2035%20518%2057%20544%2083%20522%20104%20481%2099%20463%20124%20437%20119%20419%20149%20402%20121%20380%20111%20350%2085%20326%2099%20304%2083%20277%2097%20253%2085Z%20M278%20110Q305%2096%20335%20116L355%20146%20337%20185%20316%20224%20295%20202%20289%20170%20266%20144Z%20M462%20207Q488%20181%20523%20193L548%20219%20532%20243%20490%20245%20467%20230Z%20M169%2022L197%2014%20215%2032%20198%2059%20176%2054Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.35%22%3E%3Cpath%20stroke-width%3D%2210%22%20d%3D%22M20%20117Q64%2096%20113%20119T202%20114%20M220%2056Q270%2075%20315%2055T401%2060%20M360%20185Q411%20165%20460%20184T550%20177%20M100%20251Q160%20233%20221%20250%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:200% 100%;opacity:1}.earth:after{background:radial-gradient(circle at 28% 22%,#fff5,transparent 36%,#071b4b33 65%,#03102bbb);box-shadow:inset 0 0 12px #a6eaff}.finale{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse,#183e72,#04091a 75%);overflow:hidden;padding:20px}.finale[hidden]{display:none}.finale .planet{position:absolute;left:50%;top:45%;width:min(42vw,220px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}.finale .ring{position:absolute;left:50%;top:45%;width:min(49vw,260px);aspect-ratio:1;border:3px solid #78faff;border-radius:50%;box-shadow:0 0 35px #5affef;animation:charge 1.5s ease-out both}.finale .rock{position:absolute;left:76%;top:20%;width:55px;height:55px;animation:impact 1.8s ease-in both}.finale .spark{position:absolute;left:var(--x);top:var(--y);width:7px;height:7px;background:var(--c);border-radius:50%;box-shadow:0 0 12px var(--c);animation:burst 1.7s 1.7s ease-out both}.finale .award{position:relative;z-index:3;max-width:540px;width:100%;padding:24px;border-radius:28px;background:#0c1d38ee;border:1px solid #ffdc82;color:white;box-shadow:0 0 65px #ffc95a55;animation:awardIn .7s 3s both}.medal{font-size:72px;filter:drop-shadow(0 0 18px #ffc75a)}.award h2{font-size:clamp(26px,6vw,48px);color:#ffe19a;margin:8px 0}.award p{line-height:1.5}.finale .beam{position:absolute;left:50%;top:45%;height:8px;width:42vw;transform-origin:left;transform:rotate(-34deg);background:#d7ffff;box-shadow:0 0 24px 9px #64efff;animation:beam 1s 1.1s both}.sound-toggle{width:auto;margin:0 auto;background:#203857;font-size:13px;padding:9px 15px;grid-column:1/-1}.won .earth{box-shadow:0 0 12px #ffe5a0,0 0 65px #ffc44c88}@keyframes charge{0%{opacity:0;scale:.8}100%{opacity:1;scale:1.1}}@keyframes impact{to{left:70%;top:30%;opacity:0;scale:.5}}@keyframes beam{0%,100%{opacity:0}30%,65%{opacity:1}}@keyframes burst{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}@keyframes awardIn{from{opacity:0;transform:translateY(25px) scale(.8)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.finale .rock,.finale .beam,.finale .spark{display:none}.finale .award{animation:none!important}}
 </style>
 
 </head>
@@ -198,7 +201,7 @@ button{width:100%;border:0;border-radius:13px;background:linear-gradient(135deg,
 
   </div>
 
-  <div class="status" id="status">
+  <button class="sound-toggle" id="soundToggle" aria-pressed="false">Ton: aus</button><div class="status" id="status">
 
     Bereit für deine Mission?
 
@@ -206,7 +209,7 @@ button{width:100%;border:0;border-radius:13px;background:linear-gradient(135deg,
 
 </div>
 
-<script>
+<div class="finale" id="finale" hidden role="dialog" aria-modal="true" aria-labelledby="awardTitle"><div class="earth planet" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div><div class="meteor rock" aria-hidden="true"></div><div class="beam" aria-hidden="true"></div><div id="sparks" aria-hidden="true"></div><div class="award"><div class="medal" aria-hidden="true">🏅</div><div>★ ★ ★</div><h2 id="awardTitle">MISSION ERFOLGREICH!</h2><p>Du bist ein Held der Erde. Du hast die Welt gerettet!</p><p id="awardStats"></p><button id="closeFinale">Weiter zur Auswertung</button></div></div><script>
 
   const GAME_TIME = 120;
 
@@ -332,7 +335,7 @@ element("clock").classList.toggle("urgent",active && remaining<=20);
   function startGame() {
 
     clearInterval(timer);
-    document.body.classList.remove("won");
+    document.body.classList.remove("won"); element("finale").hidden=true;
     score = 0;
 
     errors = 0;
@@ -502,7 +505,7 @@ element("clock").classList.toggle("urgent",active && remaining<=20);
 
       element("status").textContent =
 
-        "🌟 MISSION ERFOLGREICH! 🌟";
+        "🌟 MISSION ERFOLGREICH! 🌟"; showFinale(timeUsed);
 
     } else {
 
@@ -572,6 +575,8 @@ element("clock").classList.toggle("urgent",active && remaining<=20);
 
   updateDisplay();
 
+
+let audio=null,sound=false;const soundButton=element("soundToggle");soundButton.addEventListener("click",()=>{sound=!sound;soundButton.textContent="Ton: "+(sound?"an":"aus");soundButton.setAttribute("aria-pressed",String(sound));if(sound){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){audio=audio||new AC();audio.resume().catch(()=>{});}}catch(e){}}});function fanfare(){if(!sound||!audio)return;try{const t=audio.currentTime;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.18);g.gain.linearRampToValueAtTime(.09,t+i*.18+.035);g.gain.exponentialRampToValueAtTime(.001,t+i*.18+.55);o.connect(g);g.connect(audio.destination);o.start(t+i*.18);o.stop(t+i*.18+.6);});}catch(e){}}function showFinale(seconds){let best=seconds,record=false;try{const old=Number(localStorage.getItem("weltrettung-best-v4"))||Infinity;best=Math.min(old,seconds);record=seconds<old;localStorage.setItem("weltrettung-best-v4",String(best));}catch(e){}element("awardStats").textContent="10 von 10 Aufgaben • "+seconds+" Sekunden • "+(record?"Neue Bestzeit!":"Bestzeit: "+best+" s");const sparks=element("sparks");sparks.replaceChildren();for(let i=0;i<65;i++){const p=document.createElement("i");p.className="spark";p.style.setProperty("--x","70%");p.style.setProperty("--y","30%");p.style.setProperty("--dx",Math.cos(i*2.4)*(60+Math.random()*300)+"px");p.style.setProperty("--dy",Math.sin(i*2.4)*(60+Math.random()*300)+"px");p.style.setProperty("--c",["#ffe18a","#72edff","#fff"][i%3]);sparks.appendChild(p);}element("finale").hidden=false;fanfare();element("closeFinale").focus({preventScroll:true});}function closeFinale(){element("finale").hidden=true;element("result").querySelector("button").focus();}element("closeFinale").addEventListener("click",closeFinale);document.addEventListener("keydown",e=>{if(!element("finale").hidden&&e.key==="Escape")closeFinale();});
 </script>
 
 </body>
